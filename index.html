@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Christmas Planner: a memory agent replay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the replay</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Recorded demo · Claude Managed Agents with a memory store</p>
+      <h1>The Hartley Family Christmas Planner</h1>
+      <p class="lede">
+        An agent reads the family's Christmas plan and keeps notes. A week later the family
+        changes its mind about the venue, the guests, the menu and the budget. The agent reads
+        its own notes, works out what changed, and updates them.
+      </p>
+      <p class="notice"><strong>Everything here is fictional.</strong>
+        The Hartleys don't exist, and every name, place and amount is invented.
+        This is a recording of real agent runs, not a live chat, so you can't type new questions.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="tabs" aria-label="Choose a session">
+      <button type="button" class="tab" data-session="0" aria-pressed="true">
+        <span class="tab-num">1</span>
+        <span class="tab-text"><strong>The first plan</strong><small>10 November</small></span>
+      </button>
+      <button type="button" class="tab" data-session="1" aria-pressed="false">
+        <span class="tab-num">2</span>
+        <span class="tab-text"><strong>After the update</strong><small>17 November</small></span>
+      </button>
+      <button type="button" class="tab" id="compare-tab" aria-pressed="false">
+        <span class="tab-num">±</span>
+        <span class="tab-text"><strong>What changed</strong><small>before and after</small></span>
+      </button>
+    </nav>
+
+    <div id="session-view">
+      <div class="grid">
+        <section class="panel" aria-labelledby="q-head">
+          <h2 id="q-head"><span class="area">1</span> Question</h2>
+          <p class="question" id="question"></p>
+          <p class="hint">The same question is asked in both sessions.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="u-head">
+          <h2 id="u-head"><span class="area">2</span> <span id="docs-title">Documents given</span></h2>
+          <ul class="docs" id="docs"></ul>
+        </section>
+      </div>
+
+      <div class="player">
+        <button type="button" class="play" id="play">▶ Play this session</button>
+        <button type="button" class="ghost" id="skip">Show the result now</button>
+        <span class="stats" id="stats"></span>
+      </div>
+
+      <div class="grid wide">
+        <section class="panel" aria-labelledby="s-head">
+          <h2 id="s-head"><span class="area">3</span> What the agent is doing</h2>
+          <ol class="stream" id="stream" aria-live="polite"></ol>
+          <p class="hint" id="stream-empty">Press play to watch the agent's steps.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="m-head">
+          <h2 id="m-head"><span class="area">5</span> Memory: the notes the agent kept</h2>
+          <ul class="notes" id="notes"></ul>
+          <p class="hint" id="notes-empty">The memory store starts empty.</p>
+        </section>
+      </div>
+
+      <section class="panel answer-panel" aria-labelledby="a-head">
+        <h2 id="a-head"><span class="area">4</span> Answer</h2>
+        <div class="answer" id="answer" aria-live="polite">
+          <p class="hint">The answer appears when the agent replies.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="compare-view" hidden aria-labelledby="c-head">
+      <h2 id="c-head"><span class="area">6</span> What changed since last time</h2>
+      <p class="hint">Each note as the agent left it after session 1, next to the version it rewrote in session 2.
+        Lines it removed are struck through; lines it added are highlighted.</p>
+      <label class="picker">Note
+        <select id="compare-pick"></select>
+      </label>
+      <div class="diff" id="diff"></div>
+    </section>
+
+    <section class="panel note-viewer" id="viewer" hidden aria-labelledby="viewer-head">
+      <div class="viewer-bar">
+        <h2 id="viewer-head">Note</h2>
+        <button type="button" class="ghost" id="viewer-close">Close</button>
+      </div>
+      <pre id="viewer-body"></pre>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p id="provenance"></p>
+    <p>Built on the <a href="https://github.com/rosscrooke/institutional-memory">Institutional Memory Agent exercise</a>
+      by Ross Crooke, from the Anthropic Partner Basecamp bootcamp.
+      Uses <a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
